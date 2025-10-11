@@ -2,7 +2,6 @@ package com.duay.authservice.service;
 
 import java.io.IOException;
 
-import org.springframework.dao.DataAccessException;
 import org.springframework.http.HttpHeaders;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
@@ -13,6 +12,7 @@ import com.duay.authservice.dto.AuthenticationRequest;
 import com.duay.authservice.dto.AuthenticationResponse;
 import com.duay.authservice.dto.RegisterRequest;
 import com.duay.authservice.dto.RegisterResponse;
+import com.duay.authservice.extra.RegisterResultCode;
 import com.duay.authservice.model.Auth.Role;
 import com.duay.authservice.model.Auth.User;
 import com.duay.authservice.repository.UserCredentialRepository;
@@ -31,51 +31,25 @@ public class AuthenticationService {
     private final JwtService jwtService;
     private final AuthenticationManager authenticationManager;
 
-    public enum ResultCode {
-        SUCCESS, USERNAME_EXISTS, EMAIL_EXISTS, ERROR
-    }
-
     public RegisterResponse register(RegisterRequest request) {
-
-        if (userCredentialRepository.existsByUsername(request.getUsername())) {
-            return RegisterResponse.builder()
-                    .resultCode(RegisterResponse.ResultCode.USERNAME_EXISTS)
-                    .username(request.getUsername())
-                    .build();
-        }
-
-        if (userCredentialRepository.existsByEmail(request.getEmail())) {
-            return RegisterResponse.builder()
-                    .resultCode(RegisterResponse.ResultCode.EMAIL_EXISTS)
-                    .username(request.getUsername())
-                    .email(request.getEmail())
-                    .build();
-        }
-
         var user = User.builder()
                 .username(request.getUsername())
                 .password(passwordEncoder.encode(request.getPassword()))
                 .email(request.getEmail())
-                .role(Role.USER) // ROLE_USER by default
+                .role(Role.USER)
                 .build();
 
-        try {
-            User savedUser = userCredentialRepository.save(user);
+        userCredentialRepository.save(user);
 
-            return RegisterResponse.builder()
-                    .resultCode(RegisterResponse.ResultCode.SUCCESS)
-                    .username(savedUser.getUsername())
-                    .build();
-        } catch (DataAccessException e) {
-            // Return an error response if there is a database error
-            return RegisterResponse.builder()
-                    .resultCode(RegisterResponse.ResultCode.ERROR)
-                    .username(request.getUsername())
-                    .build();
-        }
+        return RegisterResponse.builder()
+                .resultCode(RegisterResultCode.SUCCESS)
+                .build();
     }
 
-    // Đăng nhập người dùng
+    /**
+     * Authentication Function
+     *
+     */
     public AuthenticationResponse authenticate(AuthenticationRequest request) {
         authenticationManager.authenticate(
                 new UsernamePasswordAuthenticationToken(
