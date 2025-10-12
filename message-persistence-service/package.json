@@ -1,0 +1,19 @@
+{
+  "name": "message-persistence-service",
+  "version": "1.0.0",
+  "description": "Message persistence  service for my Discord-inspired messging application pet-project",
+  "main": "index.js",
+  "scripts": {
+    "start": "node src/index.js",
+    "dev": "nodemon src/index.js",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "author": "duay",
+  "license": "ISC",
+  "dependencies": {
+    "amqplib": "^0.10.9",
+    "dotenv": "^17.2.3",
+    "mongoose": "^8.19.1",
+    "nodemon": "^3.1.10"
+  }
+}
