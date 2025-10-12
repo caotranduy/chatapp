@@ -50,7 +50,7 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
         jwt = authHeader.substring(7);
 
         try {
-            username = jwtService.extractUsername(jwt); // Việc trích xuất có thể ném lỗi
+            username = jwtService.extractUserId(jwt); // Việc trích xuất có thể ném lỗi
 
             if (username != null && SecurityContextHolder.getContext().getAuthentication() == null) {
                 UserDetails userDetails = this.userDetailsService.loadUserByUsername(username); // Có thể ném UsernameNotFoundException
