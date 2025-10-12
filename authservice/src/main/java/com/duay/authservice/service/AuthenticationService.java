@@ -125,7 +125,7 @@ public class AuthenticationService {
             return;
         }
         refreshToken = authHeader.substring(7);
-        username = jwtService.extractUsername(refreshToken);
+        username = jwtService.extractUserId(refreshToken);
         if (username != null) {
             var user = this.userCredentialRepository.findByUsername(username)
                     .orElseThrow();

@@ -11,6 +11,8 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.stereotype.Service;
 
+import com.duay.authservice.model.Auth.User;
+
 import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.Jwts;
 import io.jsonwebtoken.io.Decoders;
@@ -28,7 +30,7 @@ public class JwtService {
     @Value("${jwt.refresh-token.expiration}")
     private long refreshExpiration;
 
-    public String extractUsername(String token) {
+    public String extractUserId(String token) {
         return extractClaim(token, Claims::getSubject);
     }
 
@@ -59,20 +61,24 @@ public class JwtService {
             UserDetails userDetails,
             long expiration
     ) {
+        String userId = ((User) userDetails).getUserId().toString();
+
         return Jwts
                 .builder()
-                .claims(extraClaims) // Note: setClaims is deprecated, use claims() instead
-                .subject(userDetails.getUsername()) // Note: setSubject is deprecated, use subject() instead
-                .issuedAt(new Date(System.currentTimeMillis())) // Note: setIssuedAt is deprecated, use issuedAt()
-                .expiration(new Date(System.currentTimeMillis() + expiration)) // Note: setExpiration is deprecated, use expiration()
-                .signWith(getSignInKey()) // NEW in 0.12.x: Algorithm is inferred from the key type
+                .claims(extraClaims)
+                .subject(userId) // CHANGE 2: Set the subject to the user's ID.
+                .issuedAt(new Date(System.currentTimeMillis()))
+                .expiration(new Date(System.currentTimeMillis() + expiration))
+                .signWith(getSignInKey())
                 .compact();
     }
 
     // Kiểm tra tính hợp lệ của JWT
     public boolean isTokenValid(String token, UserDetails userDetails) {
-        final String username = extractUsername(token);
-        return (username.equals(userDetails.getUsername())) && !isTokenExpired(token);
+        final String userIdFromToken = extractUserId(token);
+        String actualUserId = ((User) userDetails).getUserId().toString();
+        // CHANGE 3: The validation now compares the user ID from the token with the actual user ID.
+        return (userIdFromToken.equals(actualUserId)) && !isTokenExpired(token);
     }
 
     // Kiểm tra xem JWT đã hết hạn chưa
