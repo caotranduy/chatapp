@@ -2,7 +2,7 @@ require('dotenv').config();
 
 const express = require('express');
 const { connect } = require('./services/rabbitmq.service');
-const messageRoutes = require('./routes/message.routes')
+const messageRoutes = require('./routes/message.routes');
 
 const app = express();
 app.use(express.json());

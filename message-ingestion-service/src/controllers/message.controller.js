@@ -22,7 +22,9 @@ const createMessage = async (req, res) => {
         // For now, we will use a placeholder value.
         // IMPORTANT: Replace this with your actual authentication logic.
         // [INSTRUCTION_E]
-        const authorId = "placeholder-user-uuidv7"; // Example: req.user.id from middleware
+
+        const authorId = req.user.id;
+
 
         // 3. ENRICH: Create the full message payload
         const fullMessagePayload = {
