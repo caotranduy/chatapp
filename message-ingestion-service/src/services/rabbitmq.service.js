@@ -32,7 +32,7 @@ const connect = async () => {
     isConnecting = true;
 
     try {
-        const amqpUrl = process.env.RABBITMQ_URL;
+        const amqpUrl = "amqp://" + process.env.RABBITMQ_USERNAME + ":" + process.env.RABBITMQ_PASSWORD + "@" + process.env.RABBITMQ_URL;
         if (!amqpUrl) {
             throw new Error("RABBITMQ_URL environment variable not set.");
         }
