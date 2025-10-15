@@ -1,11 +1,9 @@
-// src/controllers/message.controller.js
-
 const { createMessageSchema } = require('../validation/message.schema');
 const { sendMessage } = require('../services/rabbitmq.service');
 const { v7: uuidv7 } = require('uuid');
 
 // Define the queue name as a constant
-const MESSAGE_QUEUE_NAME = 'messages_queue';
+const MESSAGE_QUEUE_NAME = 'message_queue';
 
 /**
  * Handles the creation of a new message.
@@ -23,15 +21,15 @@ const createMessage = async (req, res) => {
         // IMPORTANT: Replace this with your actual authentication logic.
         // [INSTRUCTION_E]
 
-        const authorId = req.user.id;
+        const authorId = req.user.sub;
 
 
         // 3. ENRICH: Create the full message payload
         const fullMessagePayload = {
-            messageId: uuidv7(), // Generate a new UUIDv7 for the message
-            authorId: authorId,
-            threadId: validatedBody.threadId,
-            threadType: validatedBody.threadType,
+            message_id: uuidv7(), // Generate a new UUIDv7 for the message
+            author_id: authorId,
+            thread_id: validatedBody.thread_id,
+            thread_type: validatedBody.thread_type,
             content: validatedBody.content,
             timestamp: new Date().toISOString(), // Use server's timestamp
         };

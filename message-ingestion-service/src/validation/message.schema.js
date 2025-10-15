@@ -2,11 +2,11 @@ const { z } = require('zod');
 
 const createMessageSchema = z.object({
 
-    threadId: z.string({
+    thread_id: z.string({
         required_error: 'threadId is required',
     }).min(1, 'threadId cannot be empty'), // We expect a UUIDv7 string here.
 
-    threadType: z.enum(['channel', 'conversation'], {
+    thread_type: z.enum(['channel', 'conversation'], {
         required_error: 'threadType is required',
         invalid_type_error: "threadType must be either 'channel' or 'conversation'",
     }),

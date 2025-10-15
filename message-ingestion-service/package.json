@@ -1,7 +1,7 @@
 {
   "name": "message-ingestion-service",
   "version": "1.0.0",
-  "description": "Message ingestion service for my Discord-inspired messging application  pet-project",
+  "description": "Message ingestion service for my Discord-inspired messging application pet-project",
   "main": "app.js",
   "scripts": {
     "start": "node src/app.js",
